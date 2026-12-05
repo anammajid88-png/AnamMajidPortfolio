@@ -1,7 +1,7 @@
 import gsap from 'gsap';
-import projectsData from './data/projects.json';
-import { projectAssets } from './lib/assets.js';
-import { esc, reduced } from './lib/fx.js';
+import projectsData from './projects.json';
+import { projectAssets } from './assets.js';
+import { esc, reduced } from './fx.js';
 
 const projects = [...projectsData].sort((a, b) => a.order - b.order);
 const host = (u) => { try { return new URL(u, location.href).host; } catch { return ''; } };

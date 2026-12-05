@@ -6,9 +6,9 @@ import './styles.css';
 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { profile, socials, skills, experience, education, training, volunteering, certifications, achievements } from './data/profile.js';
-import { icons } from './lib/icons.js';
-import { esc, reduced, revealChars, initScrollAnimations, initVideos } from './lib/fx.js';
+import { profile, socials, skills, experience, education, training, volunteering, certifications, achievements } from './profile.js';
+import { icons } from './icons.js';
+import { esc, reduced, revealChars, initScrollAnimations, initVideos } from './fx.js';
 import { mountProjects, openProject, closeProject, initDialog } from './projects.js';
 
 const $ = (s, r = document) => r.querySelector(s);

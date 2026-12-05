@@ -10,7 +10,7 @@ export const profile = {
   brand: 'Anam AI Studio / Anam Tech Studio',
   roles: ['AI Developer', 'Web Developer', 'Creative Technologist', 'Digital Creator', 'Automation Enthusiast'],
 
-  // CV: put your PDF in /public/cv/ and set the path below, e.g. '/cv/Anam-Majid-CV.pdf'
+  // CV: upload your PDF to the repo root (same place as index.html) and set the path below, e.g. '/Anam-Majid-CV.pdf'
   // While this is null the CV buttons show "CV coming soon" (no fake file is ever created).
   cv: { file: null, downloadName: 'Anam-Majid-CV.pdf' },
 

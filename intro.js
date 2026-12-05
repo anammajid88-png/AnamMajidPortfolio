@@ -146,7 +146,7 @@ export async function createIntro({ canvas, reduced }) {
   await Promise.all([
     document.fonts.load(`700 88px ${DISPLAY}`), document.fonts.load(`600 38px ${BODY}`)
   ]).catch(() => {});
-  const img = await new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = '/images/anam-portrait.jpg'; });
+  const img = await new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = '/anam-portrait.jpg'; });
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
