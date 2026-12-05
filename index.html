@@ -1,139 +1,197 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>SanitaryPro</title><style>
-:root{--bg:#f4f6f8;--c:#fff;--t:#16202c;--m:#64748b;--b:#e2e8f0;--a:#0f766e;--n:#0f1f33;--r:#dc2626;--w:#d97706;--g:#16a34a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1220;--c:#131c2e;--t:#e5e9f0;--m:#94a3b8;--b:#263247;color-scheme:dark}}
-*{box-sizing:border-box}body{margin:0;font:14px system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--t)}
-#app{display:flex;min-height:100vh}#side{width:210px;background:var(--n);color:#cbd5e1;padding:12px;flex:none}#side h1{color:#fff;font-size:18px;margin:4px 6px 0}#side small{display:block;margin:0 6px 12px;font-size:11px}
-#side a{display:block;padding:8px 10px;border-radius:8px;cursor:pointer;margin:2px 0}#side a:hover{background:#1e3350}#side a.on{background:var(--a);color:#fff}
-#cont{flex:1;min-width:0}#top{display:flex;gap:10px;align-items:center;background:var(--c);border-bottom:1px solid var(--b);padding:8px 14px;flex-wrap:wrap}#top input{flex:1;min-width:140px}
-#main{padding:14px}h2{margin:0 0 12px;font-size:20px}h3{margin:0 0 8px}
-input,select,textarea{padding:7px 9px;border:1px solid var(--b);border-radius:8px;background:var(--c);color:var(--t);font:inherit;max-width:100%}
-.btn{padding:7px 12px;border:1px solid var(--b);border-radius:8px;background:var(--c);color:var(--t);cursor:pointer;font:inherit}.btn.pri{background:var(--a);color:#fff;border-color:var(--a)}.btn.dan{color:var(--r)}.btn:disabled{opacity:.5}.sm{padding:3px 8px;font-size:12px}
-.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:12px}.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:12px}.grid b{font-size:20px;display:block;margin-top:4px}
-.two{display:grid;gap:12px;grid-template-columns:2fr 1fr}.pos{display:grid;gap:12px;grid-template-columns:3fr 2fr}.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
-.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:7px 8px;border-bottom:1px solid var(--b);text-align:left;white-space:nowrap}th{font-size:12px;color:var(--m)}td.n,th.n{text-align:right}
-.bd{padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600;color:#fff}.r{background:var(--r)}.w{background:var(--w)}.g{background:var(--g)}.m{color:var(--m)}
-#modal{position:fixed;inset:0;background:#0008;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px;z-index:9}.box{background:var(--c);border-radius:12px;padding:16px;width:100%;max-width:640px}
-.g2{display:grid;gap:8px;grid-template-columns:1fr 1fr}.g2 label,.f label{display:flex;flex-direction:column;font-size:12px;color:var(--m);gap:3px}.row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}.err{color:var(--r);min-height:16px}
-.pc{cursor:pointer;border:1px solid var(--b);border-radius:10px;padding:8px}.pc:hover{border-color:var(--a)}.pcs{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.ch{padding:4px 10px;border:1px solid var(--b);border-radius:99px;cursor:pointer}.ch.on{background:var(--a);color:#fff}.chart{display:flex;align-items:flex-end;gap:4px;height:140px}.chart div{flex:1;background:var(--a);border-radius:4px 4px 0 0;min-height:2px}
-#toast{position:fixed;right:14px;bottom:14px;z-index:99}#toast div{padding:10px 14px;border-radius:8px;color:#fff;margin-top:6px;background:var(--g)}#toast .e{background:var(--r)}
-.demo{background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600}#mb{display:none}
-.inv{background:#fff;color:#000;padding:14px}.inv table th,.inv table td{color:#000}.ctr{text-align:center}
-@media(max-width:800px){#side{position:fixed;inset:0 auto 0 0;z-index:8;transform:translateX(-100%);transition:.2s}#side.open{transform:none}#mb{display:inline-block}.two,.pos{grid-template-columns:1fr}}
-@media print{#app,.noprint,#toast{display:none!important}#modal{position:static;display:block!important;background:none;padding:0}.box{box-shadow:none;max-width:none;padding:0}body{background:#fff}@page{size:A4;margin:12mm}}
-</style></head><body><div id="app"><nav id="side"></nav><div id="cont"><div id="top"></div><div id="main"></div></div></div><div id="modal"></div><div id="toast"></div>
-<script>
-const $=s=>document.querySelector(s),fmt=n=>'Rs. '+Math.round(n||0).toLocaleString('en-PK'),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),dt=a=>new Date(a).toLocaleString('en-PK',{dateStyle:'medium',timeStyle:'short'}),dd=a=>new Date(a).toLocaleDateString('en-PK',{dateStyle:'medium'});
-const today=()=>new Date().toISOString().slice(0,10),ago=d=>new Date(Date.now()-d*864e5).toISOString();
-const NAV=[['dashboard','Dashboard'],['products','Products'],['categories','Categories'],['pos','Sales & Billing'],['invoices','Invoices'],['inventory','Inventory'],['customers','Customers'],['suppliers','Suppliers'],['purchases','Purchases'],['expenses','Expenses'],['reports','Reports'],['settings','Settings']];
-let S,page='dashboard',view={},cart=[],pos={cid:'',disc:0,paid:'',method:'Cash',q:'',cat:''},pc={sid:'',items:[],paid:0},busy=false;
-const P=id=>S.products.find(p=>p.id==id),C=id=>S.customers.find(c=>c.id==id),SU=id=>S.suppliers.find(c=>c.id==id);
-const st=p=>p.stock<=0?['Out of Stock','r']:p.stock<=p.min?['Low Stock','w']:['In Stock','g'],bd=x=>`<span class="bd ${x[1]}">${x[0]}</span>`;
-const nid=p=>p+(++S.seq),pf=s=>s.paid>=s.total?'Paid':s.paid>0?'Partial':'Unpaid';
-function save(){try{localStorage.setItem('sp1',JSON.stringify(S));return true}catch(e){return false}}
-function tx(fn){const snap=JSON.stringify(S);try{const r=fn();if(!save())throw Error('Could not save data');return r}catch(e){S=JSON.parse(snap);throw e}}
-function mv(p,q,type,reason,ref,at){const prev=p.stock;p.stock=+(prev+q).toFixed(3);if(p.stock<0)throw Error('Stock cannot go negative');S.moves.unshift({id:nid('M'),pid:p.id,prev,q,now:p.stock,type,reason,ref:ref||'',at:at||new Date().toISOString()});p.upd=today()}
-const sbal=s=>S.sales.filter(x=>x.cid==s).reduce((a,x)=>a+x.total,0),cbal=id=>sbal(id)-S.pays.filter(p=>p.cid==id).reduce((a,p)=>a+p.amt,0);
-const subal=id=>S.purchases.filter(p=>p.sid==id).reduce((a,p)=>a+p.total-p.paid,0)-S.sp.filter(p=>p.sid==id).reduce((a,p)=>a+p.amt,0);
-const profit=s=>s.items.reduce((a,i)=>a+i.total-Math.round(i.cost*i.qty),0)-s.disc;
-function sale(o){return tx(()=>{const items=o.items.map(i=>{const p=P(i.pid);if(!(i.qty>0))throw Error('Invalid quantity: '+p.name);if(i.qty>p.stock)throw Error(`Insufficient stock: ${p.name} (available ${p.stock} ${p.unit})`);return{pid:p.id,name:p.name,sku:p.sku,unit:p.unit,qty:i.qty,price:p.price,cost:p.cost,total:Math.round(i.qty*p.price)}});
-if(!items.length)throw Error('Cart is empty');const sub=items.reduce((a,i)=>a+i.total,0),disc=Math.round(o.disc||0);if(disc<0||disc>sub)throw Error('Invalid discount');const total=sub-disc,paid=Math.round(o.paid);
-if(isNaN(paid)||paid<0||paid>total)throw Error('Paid amount must be between 0 and '+fmt(total));if(paid<total&&!o.cid)throw Error('Select a customer for partial or credit sales');
-const no=S.set.prefix+String(++S.inv).padStart(5,'0'),at=o.at||new Date().toISOString(),s={id:nid('S'),no,at,cid:o.cid,items,sub,disc,total,paid,method:o.method};s.status=pf(s);S.sales.unshift(s);
-if(paid>0)S.pays.unshift({id:nid('R'),cid:o.cid,sid:s.id,amt:paid,method:o.method,at,note:'Paid at sale'});items.forEach(i=>mv(P(i.pid),-i.qty,'Sale','Invoice '+no,no,at));return s})}
-function pur(o){return tx(()=>{if(!o.sid)throw Error('Select a supplier');if(!o.items.length)throw Error('Add at least one product');const total=o.items.reduce((a,i)=>a+Math.round(i.qty*i.cost),0),paid=Math.round(o.paid);if(isNaN(paid)||paid<0||paid>total)throw Error('Paid must be between 0 and '+fmt(total));
-const ref='PO-'+String(++S.po).padStart(4,'0'),at=o.at||new Date().toISOString(),r={id:nid('U'),ref,at,sid:o.sid,items:o.items.map(i=>({...i,total:Math.round(i.qty*i.cost)})),total,paid};S.purchases.unshift(r);r.items.forEach(i=>{const p=P(i.pid);mv(p,i.qty,'Purchase','Received '+ref,ref,at)});return r})}
-function seed(){S={seq:0,inv:0,po:0,set:{name:'Al-Madina Sanitary & Hardware Store',addr:'Shop 12, Main Market, Islamabad (sample address)',phone:'0300-0000000 (placeholder)',cur:'PKR',foot:'Thank you for your business. Goods once sold are not returnable.',tax:0,low:5,prefix:'INV-'},cats:['Pipes','Fittings','Taps & Mixers','Bath & Basins','Valves','Accessories','Tools'],products:[],customers:[],suppliers:[],sales:[],pays:[],purchases:[],sp:[],moves:[],expenses:[]};
-S.suppliers=[['Karachi Pipe Traders','0321-1111111'],['Lahore Sanitary Wholesale','0322-2222222'],['Metro Brass Industries','0333-3333333']].map((x,i)=>({id:'SUP'+(i+1),code:'SUP-'+(i+1),name:x[0],phone:x[1],addr:'Demo address'}));
-S.customers=[['Ahmed Khan','0300-1234567'],['Bilal Plumbing Services','0301-2345678'],['Hassan Contractors','0302-3456789'],['Fatima Builders','0303-4567890'],['Usman Electric & Sanitary','0304-5678901']].map((x,i)=>({id:'C'+(i+1),name:x[0],phone:x[1],addr:'Demo address',notes:''}));
-const sup={Pipes:1,Fittings:1,'Taps & Mixers':3,'Bath & Basins':2,Valves:3,Accessories:3,Tools:3},mat={Pipes:'PVC/PPRC',Fittings:'PVC/PPRC',Valves:'Brass','Taps & Mixers':'Brass','Bath & Basins':'Ceramic',Accessories:'Mixed',Tools:'Steel'};
-[['PVC Pipe 1/2" Class B','Pipes','AquaFlow','1/2 inch','Meter',85,110,240,60],['PVC Pipe 3/4" Class B','Pipes','AquaFlow','3/4 inch','Meter',120,155,180,60],['PVC Drain Pipe 4"','Pipes','AquaFlow','4 inch','Meter',420,520,90,30],['PPRC Pipe 20mm PN20','Pipes','ThermoPlus','20 mm','Meter',140,185,150,50],['PPRC Pipe 25mm PN20','Pipes','ThermoPlus','25 mm','Meter',210,270,8,40],
-['PVC Elbow 1/2"','Fittings','AquaFlow','1/2 inch','Piece',18,30,300,100],['PVC Tee 3/4"','Fittings','AquaFlow','3/4 inch','Piece',28,45,120,50],['PVC Socket 1"','Fittings','AquaFlow','1 inch','Piece',40,65,90,40],['PPRC Reducer 25x20mm','Fittings','ThermoPlus','25x20 mm','Piece',35,55,60,30],['PPRC Elbow 20mm','Fittings','ThermoPlus','20 mm','Piece',22,38,0,50],['Brass Pipe Connector 1/2"','Fittings','Zahid Metals','1/2 inch','Piece',95,140,45,20],
-['Kitchen Sink Tap Chrome','Taps & Mixers','Royal Aqua','Standard','Piece',1300,1850,18,6],['Basin Mixer Chrome','Taps & Mixers','Royal Aqua','Standard','Piece',2900,3950,10,4],['Bib Cock 1/2" Brass','Taps & Mixers','Zahid Metals','1/2 inch','Piece',380,550,40,15],
-['Wash Basin 20" White','Bath & Basins','CeraLux','20 inch','Piece',2600,3600,9,4],['Pedestal Basin Set','Bath & Basins','CeraLux','Standard','Set',5800,7500,5,3],['Hand Shower Chrome','Bath & Basins','ShowerPro','Standard','Piece',650,950,22,8],['Rain Shower Set 8"','Bath & Basins','ShowerPro','8 inch','Set',4200,5800,3,4],['Flush Tank Low-level','Bath & Basins','CeraLux','Standard','Piece',2300,3200,7,3],
-['Angle Valve 1/2"','Valves','Zahid Metals','1/2 inch','Piece',260,390,55,20],['Ball Valve 1" Brass','Valves','Zahid Metals','1 inch','Piece',520,740,30,10],['Flexible Pipe 24"','Accessories','AquaFlow','24 inch','Piece',120,190,70,30],['Floor Drain 4" SS','Accessories','CeraLux','4 inch','Piece',240,360,4,10],['Bottle Trap Chrome','Accessories','Royal Aqua','1.25 inch','Piece',420,620,16,6],['Tank Float Valve 1/2"','Accessories','Zahid Metals','1/2 inch','Piece',180,280,35,12],['PTFE Teflon Tape','Tools','GripTech','19mm x 10m','Roll',15,30,200,60],['Pipe Wrench 14"','Tools','GripTech','14 inch','Piece',1100,1600,6,3]].forEach((x,i)=>{const p={id:'P'+(i+1),sku:x[1].slice(0,3).toUpperCase()+'-'+(101+i),name:x[0],cat:x[1],brand:x[2],desc:'Demo product',size:x[3],mat:mat[x[1]],color:'',dim:'',unit:x[4],punit:x[4],cost:x[5],price:x[6],stock:0,min:x[8],sid:'SUP'+sup[x[1]],barcode:'',cre:today(),upd:today(),arch:0};S.products.push(p);if(x[7])mv(p,x[7],'Opening','Opening stock (demo)','',ago(10))});
-[[6,[['P1',20],['P6',30]],'C1',0,'full','Cash'],[5,[['P12',2],['P14',4]],'C2',100,2000,'Cash'],[4,[['P15',1],['P19',1]],'',0,'full','Cash'],[3,[['P4',30],['P9',6]],'C3',0,0,'Credit'],[2,[['P20',3],['P21',10]],'C4',0,'full','Bank Transfer'],[1,[['P13',1],['P17',2]],'',0,'full','Easypaisa'],[0,[['P26',10],['P22',0.5].slice(0,0).length?['P22',1]:['P21',4]],'C1',0,'full','Cash'],[0,[['P3',12]],'C5',0,3000,'JazzCash']].forEach(a=>{const items=a[1].map(i=>({pid:i[0],qty:i[1]})),tot=items.reduce((s,i)=>s+Math.round(P(i.pid).price*i.qty),0)-a[3];sale({items,cid:a[2],disc:a[3],paid:a[4]=='full'?tot:a[4],method:a[5],at:ago(a[0])})});
-pur({sid:'SUP1',items:[{pid:'P5',qty:10,cost:205},{pid:'P1',qty:100,cost:84}],paid:10000,at:ago(3)});pur({sid:'SUP3',items:[{pid:'P23',qty:10,cost:420}],paid:4200,at:ago(1)});
-S.expenses=[['Shop rent','Rent',45000,5,'Bank Transfer'],['Electricity bill','Electricity',8200,4,'Cash'],['Transport charges','Transport',2500,2,'Cash'],['Helper salary','Salaries',25000,1,'Cash']].map((x,i)=>({id:'E'+(i+1),desc:x[0],cat:x[1],amt:x[2],date:ago(x[3]).slice(0,10),method:x[4],notes:''}));save()}
-function toast(m,e){const d=document.createElement('div');d.textContent=m;if(e)d.className='e';$('#toast').append(d);setTimeout(()=>d.remove(),3500)}
-function modal(h){$('#modal').innerHTML=`<div class=box>${h}</div>`;$('#modal').style.display='flex'}function closeM(){$('#modal').style.display='none';$('#modal').innerHTML=''}
-function cfm(msg,fn){modal(`<h3>Please confirm</h3><p>${msg}</p><div class=row><button class=btn onclick=closeM()>Cancel</button><button class="btn pri" id=cy>Confirm</button></div>`);$('#cy').onclick=()=>{try{fn();closeM();render()}catch(e){closeM();toast(e.message,1)}}}
-function form(t,f,ok,lb='Save'){modal(`<h3>${t}</h3><div class=g2>${f.map(x=>`<label>${x.l}${x.o?`<select id=f_${x.k}>${x.o.map(o=>{const[v,l]=Array.isArray(o)?o:[o,o];return`<option value="${esc(v)}" ${v==x.v?'selected':''}>${esc(l)}</option>`}).join('')}</select>`:`<input id=f_${x.k} type=${x.t||'text'} step=any value="${esc(x.v??'')}">`}</label>`).join('')}</div><p id=ferr class=err></p><div class=row><button class=btn onclick=closeM()>Cancel</button><button class="btn pri" id=fok>${lb}</button></div>`);
-$('#fok').onclick=()=>{const v={};for(const x of f){let r=$('#f_'+x.k).value.trim();if(x.t=='number'&&r!=='')r=+r;if(x.r&&r==='')return $('#ferr').textContent=x.l+' is required';v[x.k]=r}try{const m=ok(v);closeM();render();toast(m||'Saved')}catch(e){$('#ferr').textContent=e.message}}}
-const tbl=(h,r)=>`<div class=tw><table><tr>${h.map(x=>`<th class="${/^(Qty|Total|Price|Cost|Paid|Balance|Amount|Stock|Min|Sub|Profit|Units|Value)/.test(x)?'n':''}">${x}</th>`).join('')}</tr>${r.length?r.map(x=>`<tr>${x.map((c,i)=>`<td class="${/^(Qty|Total|Price|Cost|Paid|Balance|Amount|Stock|Min|Sub|Profit|Units|Value)/.test(h[i])?'n':''}">${c}</td>`).join('')}</tr>`).join(''):`<tr><td colspan=${h.length} class=m>No records found.</td></tr>`}</table></div>`;
-const sel=(id,arr,v,fn)=>`<select id=${id} onchange="${fn}(this.value)">${arr.map(o=>{const[a,b]=Array.isArray(o)?o:[o,o];return`<option value="${esc(a)}" ${a==v?'selected':''}>${esc(b)}</option>`}).join('')}</select>`;
-const match=(p,q)=>!q||[p.name,p.sku,p.brand,p.cat,p.size,p.barcode].join(' ').toLowerCase().includes(q.toLowerCase());
-function go(p){page=p;$('#side').classList.remove('open');render()}
-function sv(o,k,v){o[k]=v;render()}
-function render(){const f=document.activeElement&&document.activeElement.id;$('#side').innerHTML=`<h1>SanitaryPro</h1><small>Smart Shop Management System</small>`+NAV.map(n=>`<a class="${n[0]==page?'on':''}" onclick="go('${n[0]}')">${n[1]}</a>`).join('');
-const low=S.products.filter(p=>!p.arch&&p.stock<=p.min).length;$('#top').innerHTML=`<button class=btn id=mb onclick="$('#side').classList.toggle('open')">Menu</button><input placeholder="Search products (name, SKU, brand, size)..." value="${esc(view.gq||'')}" id=afg oninput="view.gq=this.value;view.pr=Object.assign(view.pr||{},{q:this.value});page='products';render()"><b>${esc(S.set.name)}</b><span class=m>${dd(new Date())}</span><button class=btn onclick="notif()">Alerts ${low}</button><span>Admin</span><span class=demo>DEMO MODE</span>`;
-$('#main').innerHTML=pages[page]();if(f&&f.startsWith('af')&&$('#'+f)){const e=$('#'+f);e.focus();try{e.setSelectionRange(1e3,1e3)}catch(x){}}}
-function notif(){const l=S.products.filter(p=>!p.arch&&p.stock<=p.min);modal(`<h3>Low stock alerts</h3>${tbl(['Product','Stock'],l.map(p=>[esc(p.name),p.stock+' '+p.unit]))}<div class=row><button class=btn onclick=closeM()>Close</button></div>`)}
-const pages={};
-pages.dashboard=()=>{const t=today(),ts=S.sales.filter(s=>s.at.slice(0,10)==t),days=+(view.days||7),low=S.products.filter(p=>!p.arch&&p.stock<=p.min),bars=[];
-for(let i=days-1;i>=0;i--){const d=ago(i).slice(0,10);bars.push([d,S.sales.filter(s=>s.at.slice(0,10)==d).reduce((a,s)=>a+s.total,0)])}const mx=Math.max(1,...bars.map(b=>b[1]));
-return`<h2>Dashboard</h2><div class=grid>${[['Total Products',S.products.filter(p=>!p.arch).length],['Units in Stock',Math.round(S.products.reduce((a,p)=>a+p.stock,0)).toLocaleString()],["Today's Sales",fmt(ts.reduce((a,s)=>a+s.total,0))],["Today's Gross Profit",fmt(ts.reduce((a,s)=>a+profit(s),0))],['Customer Balances',fmt(S.customers.reduce((a,c)=>a+Math.max(0,cbal(c.id)),0))],['Low Stock Products',low.length],["Today's Transactions",ts.length]].map(x=>`<div class=card><span class=m>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>
-<div class=bar><button class="btn pri" onclick="prodForm()">Add Product</button><button class=btn onclick="go('pos')">New Sale</button><button class=btn onclick="custForm()">Add Customer</button><button class=btn onclick="go('purchases')">Record Purchase</button><button class=btn onclick="go('inventory')">View Inventory</button><button class=btn onclick="view.rep={t:'Daily Sales',from:t,to:t};go('reports')">Print Daily Report</button></div>
-<div class=two><div class=card><div class=bar><h3 style="margin:0">Sales overview</h3>${sel('afd',[[7,'7 days'],[14,'14 days'],[30,'30 days']],days,"v=>sv(view,'days',v)")}</div><div class=chart>${bars.map(b=>`<div style="height:${b[1]/mx*100}%" title="${b[0]}: ${fmt(b[1])}"></div>`).join('')}</div><small class=m>Daily sales total, last ${days} days (hover bars)</small></div>
-<div class=card><h3>Low stock</h3>${tbl(['Product','Qty','Min',''],low.map(p=>[esc(p.name),p.stock,p.min,`<button class="btn sm" onclick="go('purchases')">Restock</button>`]))}</div></div>
-<div class=card style="margin-top:12px"><h3>Recent sales</h3>${tbl(['Invoice','Customer','Date','Total','Status',''],S.sales.slice(0,8).map(s=>[s.no,esc(C(s.cid)?.name||'Walk-in'),dt(s.at),fmt(s.total),s.status,`<button class="btn sm" onclick="showInv('${s.id}')">View</button>`]))}</div>`};
-function prodForm(id){const p=id?P(id):{},o=(a)=>a;form(id?'Edit Product':'Add Product',[{k:'name',l:'Name',v:p.name,r:1},{k:'sku',l:'SKU / Code',v:p.sku,r:1},{k:'cat',l:'Category',v:p.cat,o:S.cats},{k:'brand',l:'Brand',v:p.brand},{k:'size',l:'Size',v:p.size},{k:'mat',l:'Material',v:p.mat},{k:'color',l:'Color',v:p.color},{k:'dim',l:'Length / Dimensions',v:p.dim},
-{k:'unit',l:'Selling unit',v:p.unit||'Piece',o:['Piece','Meter','Foot','Set','Box','Roll']},{k:'punit',l:'Purchase unit',v:p.punit||'Piece',o:['Piece','Meter','Foot','Set','Box','Roll']},{k:'cost',l:'Purchase cost (Rs.)',t:'number',v:p.cost,r:1},{k:'price',l:'Selling price (Rs.)',t:'number',v:p.price,r:1},...(id?[]:[{k:'stock',l:'Opening stock',t:'number',v:0}]),{k:'min',l:'Minimum stock',t:'number',v:p.min??S.set.low},{k:'sid',l:'Supplier',v:p.sid,o:[['','None'],...S.suppliers.map(s=>[s.id,s.name])]},{k:'barcode',l:'Barcode (optional)',v:p.barcode},{k:'desc',l:'Description',v:p.desc}],v=>tx(()=>{
-if(v.cost<0||v.price<0||v.min<0||(v.stock||0)<0)throw Error('Prices and quantities cannot be negative');if(S.products.some(x=>x.sku.toLowerCase()==v.sku.toLowerCase()&&x.id!=id))throw Error('SKU already exists');if(v.price<=0)throw Error('Selling price must be above 0');
-if(id){Object.assign(p,v,{upd:today()});}else{const n={id:nid('P'),stock:0,cre:today(),upd:today(),arch:0,...v};delete n.stock;S.products.push(n);if(v.stock>0)mv(n,v.stock,'Opening','Opening stock')}return id?'Product updated':'Product added'}))}
-pages.products=()=>{const v=view.pr=Object.assign({q:'',cat:'',st:'',brand:'',sort:'name'},view.pr||{});const L=S.products.filter(p=>!p.arch&&match(p,v.q)&&(!v.cat||p.cat==v.cat)&&(!v.brand||p.brand==v.brand)&&(!v.st||st(p)[0]==v.st)).sort((a,b)=>v.sort=='stock'?a.stock-b.stock:v.sort=='price'?a.price-b.price:a.name.localeCompare(b.name));
-return`<h2>Products</h2><div class=bar><input id=afp placeholder="Search..." value="${esc(v.q)}" oninput="sv(view.pr,'q',this.value)">${sel('afc',[['','All categories'],...S.cats],v.cat,"x=>sv(view.pr,'cat',x)")}${sel('afb',[['','All brands'],...new Set(S.products.map(p=>p.brand))],v.brand,"x=>sv(view.pr,'brand',x)")}${sel('afs',[['','All stock'],'In Stock','Low Stock','Out of Stock'],v.st,"x=>sv(view.pr,'st',x)")}${sel('afo',[['name','Sort: Name'],['price','Sort: Price'],['stock','Sort: Stock']],v.sort,"x=>sv(view.pr,'sort',x)")}<button class="btn pri" onclick="prodForm()">+ Add Product</button></div>
-<div class=card>${tbl(['Product','SKU','Category','Size','Price','Stock','Status',''],L.map(p=>[`<a style="cursor:pointer;color:var(--a)" onclick="prodView('${p.id}')">${esc(p.name)}</a>`,p.sku,p.cat,esc(p.size),fmt(p.price)+'/'+p.unit,p.stock+' '+p.unit,bd(st(p)),`<button class="btn sm" onclick="addCart('${p.id}');go('pos')">Sell</button> <button class="btn sm" onclick="prodForm('${p.id}')">Edit</button> <button class="btn sm dan" onclick="arch('${p.id}')">Archive</button>`]))}</div>`};
-function arch(id){cfm('Archive this product? History is kept.',()=>tx(()=>{P(id).arch=1}))}
-function prodView(id){const p=P(id),s=SU(p.sid);modal(`<div id=inv><h3>${esc(p.name)} ${bd(st(p))}</h3><div class=g2><div>Code: <b>${p.sku}</b></div><div>Category: ${p.cat}</div><div>Brand: ${esc(p.brand)}</div><div>Size: ${esc(p.size)}</div><div>Dimensions: ${esc(p.dim||'-')}</div><div>Material: ${esc(p.mat||'-')}</div><div>Unit: ${p.unit} (buy: ${p.punit})</div><div>Supplier: ${esc(s?.name||'-')}</div><div>Purchase: ${fmt(p.cost)}</div><div>Selling: ${fmt(p.price)}</div><div>Stock: <b>${p.stock} ${p.unit}</b></div><div>Minimum: ${p.min}</div></div><h3 style="margin-top:12px">Recent movements</h3>${tbl(['Date','Type','Qty','New','Reason'],S.moves.filter(m=>m.pid==id).slice(0,8).map(m=>[dt(m.at),m.type,(m.q>0?'+':'')+m.q,m.now,esc(m.reason)]))}</div>
-<div class="row noprint"><button class="btn pri" onclick="addCart('${id}');closeM();go('pos')">Add to Sale</button><button class=btn onclick="prodForm('${id}')">Edit</button><button class=btn onclick="adjForm('${id}')">Update Stock</button><button class=btn onclick="window.print()">Print</button><button class=btn onclick=closeM()>Close</button></div>`)}
-pages.categories=()=>`<h2>Categories</h2><div class=bar><button class="btn pri" onclick="catForm()">+ Add Category</button></div><div class=card>${tbl(['Category','Products',''],S.cats.map(c=>{const n=S.products.filter(p=>p.cat==c).length;return[c,n,`<button class="btn sm dan" onclick="delCat('${esc(c)}')">Delete</button>`]}))}</div>`;
-function catForm(){form('Add Category',[{k:'n',l:'Name',r:1}],v=>{if(S.cats.some(c=>c.toLowerCase()==v.n.toLowerCase()))throw Error('Category exists');tx(()=>S.cats.push(v.n));return'Category added'})}
-function delCat(c){if(S.products.some(p=>p.cat==c))return toast('Category has products; move them first',1);cfm('Delete category '+esc(c)+'?',()=>tx(()=>{S.cats=S.cats.filter(x=>x!=c)}))}
-function adjForm(id){const p=P(id);form('Stock: '+p.name+' (now '+p.stock+')',[{k:'t',l:'Type',o:['Stock In','Adjustment']},{k:'q',l:'Quantity (use minus for adjustment decrease)',t:'number',r:1},{k:'r',l:'Reason',r:1}],v=>{if(v.t=='Stock In'&&v.q<=0)throw Error('Stock In must be positive');if(!v.q)throw Error('Quantity cannot be 0');tx(()=>mv(p,v.q,v.t,v.r));closeM();return'Stock updated'})}
-const addCart=id=>{const p=P(id),i=cart.find(c=>c.pid==id);if(i)i.qty=+(i.qty+1).toFixed(3);else cart.push({pid:id,qty:1})};
-const csub=()=>cart.reduce((a,i)=>a+Math.round(i.qty*P(i.pid).price),0);
-pages.pos=()=>{const sub=csub(),disc=+pos.disc||0,tot=Math.max(0,sub-disc),paid=pos.paid===''?tot:+pos.paid,pr=S.products.filter(p=>!p.arch&&match(p,pos.q)&&(!pos.cat||p.cat==pos.cat));
-return`<h2>Sales & Billing</h2><div class=pos><div class=card><div class=bar><input id=afq placeholder="Search product, SKU, size..." value="${esc(pos.q)}" oninput="sv(pos,'q',this.value)" style="flex:1"></div><div class=bar>${['',...S.cats].map(c=>`<span class="ch ${pos.cat==c?'on':''}" onclick="sv(pos,'cat','${esc(c)}')">${c||'All'}</span>`).join('')}</div><div class=pcs>${pr.map(p=>`<div class=pc onclick="addCart('${p.id}');render()"><b>${esc(p.name)}</b><br><span class=m>${p.sku} | ${esc(p.size)}</span><br>${fmt(p.price)}/${p.unit}<br>${bd(st(p))} ${p.stock}</div>`).join('')||'<p class=m>No products match.</p>'}</div></div>
-<div class=card><h3>Current cart</h3>${tbl(['Item','Qty','Total',''],cart.map((i,x)=>{const p=P(i.pid);return[esc(p.name)+`<br><small class=m>${fmt(p.price)}/${p.unit}</small>`,`<input type=number step="${/Meter|Foot/.test(p.unit)?0.01:1}" min=0 style="width:70px" value="${i.qty}" onchange="cart[${x}].qty=+this.value;render()"> ${p.unit}`,fmt(Math.round(i.qty*p.price)),`<button class="btn sm dan" onclick="cart.splice(${x},1);render()">x</button>`]}))}
-<div class=f style="display:grid;gap:8px;margin-top:10px"><label>Customer<select onchange="sv(pos,'cid',this.value)"><option value="">Walk-in customer</option>${S.customers.map(c=>`<option value=${c.id} ${pos.cid==c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label><label>Discount (Rs.)<input type=number min=0 value="${pos.disc}" onchange="sv(pos,'disc',this.value)"></label><label>Paid amount (blank = full)<input type=number min=0 value="${pos.paid}" onchange="sv(pos,'paid',this.value)"></label><label>Payment method<select onchange="sv(pos,'method',this.value)">${['Cash','Bank Transfer','Easypaisa','JazzCash','Credit'].map(m=>`<option ${pos.method==m?'selected':''}>${m}</option>`).join('')}</select></label></div>
-<p>Subtotal: <b>${fmt(sub)}</b><br>Grand total: <b>${fmt(tot)}</b><br>Remaining: <b>${fmt(tot-paid)}</b></p><div class=row><button class=btn onclick="cart=[];render()">Clear</button><button class=btn id=cs onclick="done(0)">Complete Sale</button><button class="btn pri" id=cp onclick="done(1)">Save & Print</button></div></div></div>`};
-function done(pr){if(busy)return;busy=true;$('#cs').disabled=$('#cp').disabled=true;try{const sub=csub(),tot=sub-(+pos.disc||0),s=sale({items:cart.map(i=>({...i})),cid:pos.cid,disc:+pos.disc||0,paid:pos.paid===''?tot:+pos.paid,method:pos.method});cart=[];pos.disc=0;pos.paid='';pos.cid='';render();toast('Sale saved: '+s.no);showInv(s.id,pr)}catch(e){toast(e.message,1)}finally{busy=false;const a=$('#cs');if(a)a.disabled=$('#cp').disabled=false}}
-function inv(s){const c=C(s.cid),t=S.set;return`<div id=inv class=inv><div class=ctr><h2 style="margin:0">${esc(t.name)}</h2>${esc(t.addr)}<br>${esc(t.phone)}</div><hr><div style="display:flex;justify-content:space-between;flex-wrap:wrap"><div><b>Invoice:</b> ${s.no}<br><b>Date:</b> ${dt(s.at)}</div><div><b>Customer:</b> ${esc(c?.name||'Walk-in')}<br>${esc(c?.phone||'')}</div></div><br>${tbl(['Product','Code','Qty','Price','Total'],s.items.map(i=>[esc(i.name),i.sku,i.qty+' '+i.unit,fmt(i.price),fmt(i.total)]))}
-<p style="text-align:right">Subtotal: ${fmt(s.sub)}<br>Discount: ${fmt(s.disc)}<br><b>Grand total: ${fmt(s.total)}</b><br>Paid: ${fmt(s.paid)}<br>Balance: <b>${fmt(s.total-s.paid)}</b><br>Method: ${s.method} | Status: <b>${pf(s)}</b></p><br><br><div style="display:flex;justify-content:space-between"><span>__________<br>Customer signature</span><span>__________<br>Authorized signature</span></div><p class=ctr><small>${esc(t.foot)}</small></p></div>`}
-function showInv(id,print){const s=S.sales.find(x=>x.id==id);modal(inv(s)+`<div class="row noprint"><button class="btn pri" onclick="window.print()">Print Invoice</button><button class=btn onclick="closeM();go('pos')">Return to Sales</button><button class=btn onclick=closeM()>Close</button></div>`);if(print)setTimeout(()=>window.print(),300)}
-pages.invoices=()=>{const q=(view.iq||'').toLowerCase(),L=S.sales.filter(s=>(s.no+(C(s.cid)?.name||'Walk-in')).toLowerCase().includes(q));return`<h2>Invoices</h2><div class=bar><input id=afi placeholder="Search invoice or customer" value="${esc(view.iq||'')}" oninput="sv(view,'iq',this.value)"></div><div class=card>${tbl(['Invoice','Customer','Date','Total','Paid','Balance','Status',''],L.map(s=>[s.no,esc(C(s.cid)?.name||'Walk-in'),dt(s.at),fmt(s.total),fmt(s.paid),fmt(s.total-s.paid),pf(s),`<button class="btn sm" onclick="showInv('${s.id}')">View</button> <button class="btn sm" onclick="showInv('${s.id}',1)">Print</button>`]))}</div>`};
-pages.inventory=()=>{const t=view.it||'all',L=S.products.filter(p=>!p.arch&&(t=='all'||(t=='low'&&p.stock>0&&p.stock<=p.min)||(t=='out'&&p.stock<=0)));return`<h2>Inventory</h2><div class=bar>${[['all','Current Stock'],['low','Low Stock'],['out','Out of Stock']].map(x=>`<span class="ch ${t==x[0]?'on':''}" onclick="sv(view,'it','${x[0]}')">${x[1]}</span>`).join('')}</div><div class=card>${tbl(['Product','Stock','Min','Status',''],L.map(p=>[esc(p.name),p.stock+' '+p.unit,p.min,bd(st(p)),`<button class="btn sm" onclick="adjForm('${p.id}')">Stock In / Adjust</button>`]))}</div><div class=card style="margin-top:12px"><h3>Stock movement history (latest 60)</h3>${tbl(['Date','Product','Type','Prev','Qty','New','Reason'],S.moves.slice(0,60).map(m=>[dt(m.at),esc(P(m.pid)?.name),m.type,m.prev,(m.q>0?'+':'')+m.q,m.now,esc(m.reason)]))}</div>`};
-function custForm(id){const c=id?C(id):{};form(id?'Edit Customer':'Add Customer',[{k:'name',l:'Name',v:c.name,r:1},{k:'phone',l:'Phone',v:c.phone},{k:'addr',l:'Address',v:c.addr},{k:'notes',l:'Notes',v:c.notes}],v=>{tx(()=>id?Object.assign(c,v):S.customers.push({id:nid('C'),...v}));return'Customer saved'})}
-pages.customers=()=>{const q=(view.cq||'').toLowerCase();return`<h2>Customers</h2><div class=bar><input id=afu placeholder="Search" value="${esc(view.cq||'')}" oninput="sv(view,'cq',this.value)"><button class="btn pri" onclick="custForm()">+ Add Customer</button><span class=m>Walk-in sales need no profile.</span></div><div class=card>${tbl(['Name','Phone','Purchases','Payments','Balance',''],S.customers.filter(c=>(c.name+c.phone).toLowerCase().includes(q)).map(c=>[esc(c.name),esc(c.phone),fmt(sbal(c.id)),fmt(sbal(c.id)-cbal(c.id)),fmt(cbal(c.id)),`<button class="btn sm" onclick="custView('${c.id}')">Profile</button> <button class="btn sm" onclick="custForm('${c.id}')">Edit</button>`]))}</div>`};
-function custView(id){const c=C(id);modal(`<div id=inv><h3>${esc(c.name)} - Ledger</h3>${esc(c.phone)} | ${esc(c.addr)}<br>Outstanding balance: <b>${fmt(cbal(id))}</b><h3>Invoices</h3>${tbl(['Invoice','Date','Total','Status'],S.sales.filter(s=>s.cid==id).map(s=>[s.no,dt(s.at),fmt(s.total),pf(s)]))}<h3>Payments</h3>${tbl(['Date','Amount','Method','Note'],S.pays.filter(p=>p.cid==id).map(p=>[dt(p.at),fmt(p.amt),p.method,esc(p.note)]))}</div><div class="row noprint"><button class="btn pri" onclick="payForm('${id}')">Receive Payment</button><button class=btn onclick="window.print()">Print Ledger</button><button class=btn onclick=closeM()>Close</button></div>`)}
-function payForm(id){form('Receive payment (due '+fmt(cbal(id))+')',[{k:'amt',l:'Amount',t:'number',r:1},{k:'m',l:'Method',o:['Cash','Bank Transfer','Easypaisa','JazzCash']},{k:'n',l:'Note'}],v=>{if(!(v.amt>0)||v.amt>cbal(id))throw Error('Amount must be above 0 and not more than the balance');tx(()=>S.pays.unshift({id:nid('R'),cid:id,amt:Math.round(v.amt),method:v.m,at:new Date().toISOString(),note:v.n||'Payment received'}));return'Payment recorded'})}
-function supForm(id){const c=id?SU(id):{};form(id?'Edit Supplier':'Add Supplier',[{k:'name',l:'Name',v:c.name,r:1},{k:'phone',l:'Phone',v:c.phone},{k:'addr',l:'Address',v:c.addr}],v=>{tx(()=>{if(id)Object.assign(c,v);else S.suppliers.push({id:nid('SUP'),code:'SUP-'+(S.suppliers.length+1),...v})});return'Supplier saved'})}
-pages.suppliers=()=>`<h2>Suppliers</h2><div class=bar><button class="btn pri" onclick="supForm()">+ Add Supplier</button></div><div class=card>${tbl(['Code','Name','Phone','Total Purchases','Paid','Balance',''],S.suppliers.map(s=>{const t=S.purchases.filter(p=>p.sid==s.id).reduce((a,p)=>a+p.total,0);return[s.code,esc(s.name),esc(s.phone),fmt(t),fmt(t-subal(s.id)),fmt(subal(s.id)),`<button class="btn sm" onclick="supView('${s.id}')">Details</button> <button class="btn sm" onclick="supForm('${s.id}')">Edit</button>`]})) }</div>`;
-function supView(id){const s=SU(id);modal(`<div id=inv><h3>${esc(s.name)} - Ledger</h3>Balance payable: <b>${fmt(subal(id))}</b><br>Supplies: ${S.products.filter(p=>p.sid==id).map(p=>esc(p.name)).join(', ')}<h3>Purchases</h3>${tbl(['Ref','Date','Total','Paid'],S.purchases.filter(p=>p.sid==id).map(p=>[p.ref,dt(p.at),fmt(p.total),fmt(p.paid)]))}</div><div class="row noprint"><button class="btn pri" onclick="spForm('${id}')">Pay Supplier</button><button class=btn onclick="window.print()">Print Ledger</button><button class=btn onclick=closeM()>Close</button></div>`)}
-function spForm(id){form('Pay supplier (due '+fmt(subal(id))+')',[{k:'amt',l:'Amount',t:'number',r:1}],v=>{if(!(v.amt>0)||v.amt>subal(id))throw Error('Amount must be above 0 and not more than the balance');tx(()=>S.sp.unshift({sid:id,amt:Math.round(v.amt),at:new Date().toISOString()}));return'Supplier payment recorded'})}
-pages.purchases=()=>{const tot=pc.items.reduce((a,i)=>a+Math.round(i.qty*i.cost),0);return`<h2>Purchases</h2><div class=two><div class=card><h3>New purchase</h3><div class=bar><select onchange="pc.sid=this.value;render()"><option value="">Select supplier</option>${S.suppliers.map(s=>`<option value=${s.id} ${pc.sid==s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select><select id=pp>${S.products.filter(p=>!p.arch).map(p=>`<option value=${p.id}>${esc(p.name)} (${p.unit})</option>`).join('')}</select><input id=pq type=number step=any placeholder=Qty style="width:80px"><input id=pk type=number placeholder="Unit cost" style="width:100px"><button class=btn onclick="pcAdd()">Add line</button></div>${tbl(['Item','Qty','Cost','Total',''],pc.items.map((i,x)=>[esc(P(i.pid).name),i.qty,fmt(i.cost),fmt(Math.round(i.qty*i.cost)),`<button class="btn sm dan" onclick="pc.items.splice(${x},1);render()">x</button>`]))}<p>Subtotal: <b>${fmt(tot)}</b> <label>Paid <input type=number min=0 value="${pc.paid}" onchange="pc.paid=+this.value;render()" style="width:110px"></label> Outstanding: <b>${fmt(tot-pc.paid)}</b></p><button class="btn pri" id=ps onclick="pcSave()">Save purchase</button></div>
-<div class=card><h3>History</h3>${tbl(['Ref','Supplier','Total',''],S.purchases.map(p=>[p.ref,esc(SU(p.sid)?.name),fmt(p.total),`<button class="btn sm" onclick="pcView('${p.id}')">View</button>`]))}</div></div>`};
-function pcAdd(){const q=+$('#pq').value,k=+$('#pk').value;if(!(q>0)||!(k>0))return toast('Enter a valid quantity and unit cost',1);pc.items.push({pid:$('#pp').value,qty:q,cost:k});render()}
-function pcSave(){if(busy)return;busy=true;$('#ps').disabled=true;try{const r=pur({sid:pc.sid,items:pc.items,paid:pc.paid});pc={sid:'',items:[],paid:0};render();toast('Purchase saved: '+r.ref);pcView(r.id)}catch(e){toast(e.message,1)}finally{busy=false;const b=$('#ps');if(b)b.disabled=false}}
-function pcView(id){const p=S.purchases.find(x=>x.id==id);modal(`<div id=inv><h3>${p.ref} - ${esc(SU(p.sid)?.name)}</h3>${dt(p.at)}${tbl(['Item','Qty','Cost','Total'],p.items.map(i=>[esc(P(i.pid)?.name),i.qty,fmt(i.cost),fmt(i.total)]))}<p>Total ${fmt(p.total)} | Paid ${fmt(p.paid)} | Due ${fmt(p.total-p.paid)}</p></div><div class="row noprint"><button class=btn onclick="window.print()">Print</button><button class=btn onclick=closeM()>Close</button></div>`)}
-const EC=['Rent','Electricity','Transport','Salaries','Repairs','Miscellaneous'];
-pages.expenses=()=>{const v=view.ex=Object.assign({cat:'',from:'',to:''},view.ex||{}),L=S.expenses.filter(e=>(!v.cat||e.cat==v.cat)&&(!v.from||e.date>=v.from)&&(!v.to||e.date<=v.to));return`<h2>Expenses</h2><div class=bar>${sel('afe',[['','All categories'],...EC],v.cat,"x=>sv(view.ex,'cat',x)")}<input type=date value="${v.from}" onchange="sv(view.ex,'from',this.value)"><input type=date value="${v.to}" onchange="sv(view.ex,'to',this.value)"><button class="btn pri" onclick="expForm()">+ Add Expense</button></div><div class=card>${tbl(['Date','Description','Category','Amount','Method',''],L.map(e=>[e.date,esc(e.desc),e.cat,fmt(e.amt),e.method,`<button class="btn sm dan" onclick="cfm('Delete this expense?',()=>tx(()=>{S.expenses=S.expenses.filter(x=>x.id!='${e.id}')}))">Delete</button>`]))}<p><b>Total: ${fmt(L.reduce((a,e)=>a+e.amt,0))}</b></p></div>`};
-function expForm(){form('Add Expense',[{k:'desc',l:'Description',r:1},{k:'cat',l:'Category',o:EC},{k:'amt',l:'Amount',t:'number',r:1},{k:'date',l:'Date',t:'date',v:today(),r:1},{k:'method',l:'Payment method',o:['Cash','Bank Transfer','Easypaisa','JazzCash']},{k:'notes',l:'Notes'}],v=>{if(!(v.amt>0))throw Error('Amount must be above 0');tx(()=>S.expenses.unshift({id:nid('E'),...v,amt:Math.round(v.amt)}));return'Expense added'})}
-const RT=['Daily Sales','Monthly Sales','Sales by Product','Sales by Category','Gross Profit','Expense Summary','Net Profit Estimate','Current Inventory','Low Stock','Out of Stock','Purchase History','Customer Balances','Supplier Balances','Payment History'];
-function rep(v){const inr=a=>(!v.from||a.slice(0,10)>=v.from)&&(!v.to||a.slice(0,10)<=v.to),ss=S.sales.filter(s=>inr(s.at)),ex=S.expenses.filter(e=>inr(e.date)),grp=(f)=>{const m={};ss.forEach(s=>f(s).forEach(([k,q,t,p])=>{m[k]=m[k]||[0,0,0];m[k][0]+=q;m[k][1]+=t;m[k][2]+=p}));return Object.entries(m).map(([k,a])=>[k,a[0],fmt(a[1]),fmt(a[2])])};
-const gp=ss.reduce((a,s)=>a+profit(s),0),exp=ex.reduce((a,e)=>a+e.amt,0),P1=S.products.filter(p=>!p.arch&&match(p,v.q||''));
-switch(v.t){case'Daily Sales':case'Monthly Sales':{const m={},n=v.t[0]=='D'?10:7;ss.forEach(s=>{const k=s.at.slice(0,n);m[k]=m[k]||[0,0,0];m[k][0]++;m[k][1]+=s.total;m[k][2]+=s.paid});return[['Period','Invoices','Total','Paid'],Object.entries(m).sort().map(([k,a])=>[k,a[0],fmt(a[1]),fmt(a[2])])]}
-case'Sales by Product':return[['Product','Qty','Total','Profit'],grp(s=>s.items.map(i=>[i.name,i.qty,i.total,i.total-Math.round(i.cost*i.qty)]))];case'Sales by Category':return[['Category','Qty','Total','Profit'],grp(s=>s.items.map(i=>[P(i.pid).cat,i.qty,i.total,i.total-Math.round(i.cost*i.qty)]))];
-case'Gross Profit':return[['Invoice','Date','Total','Profit'],ss.map(s=>[s.no,s.at.slice(0,10),fmt(s.total),fmt(profit(s))]).concat([['TOTAL','','',fmt(gp)]])];
-case'Expense Summary':{const m={};ex.forEach(e=>m[e.cat]=(m[e.cat]||0)+e.amt);return[['Category','Amount'],Object.entries(m).map(([k,a])=>[k,fmt(a)]).concat([['TOTAL',fmt(exp)]])]}
-case'Net Profit Estimate':return[['Item','Amount'],[['Gross profit (sales minus cost of goods and discounts)',fmt(gp)],['Operating expenses',fmt(exp)],['Net profit ESTIMATE = gross profit - expenses',fmt(gp-exp)]]];
-case'Current Inventory':return[['Product','SKU','Stock','Cost','Value'],P1.map(p=>[p.name,p.sku,p.stock+' '+p.unit,fmt(p.cost),fmt(p.stock*p.cost)])];case'Low Stock':return[['Product','Stock','Min'],P1.filter(p=>p.stock>0&&p.stock<=p.min).map(p=>[p.name,p.stock,p.min])];case'Out of Stock':return[['Product','SKU'],P1.filter(p=>p.stock<=0).map(p=>[p.name,p.sku])];
-case'Purchase History':return[['Ref','Date','Supplier','Total','Paid'],S.purchases.filter(p=>inr(p.at)).map(p=>[p.ref,p.at.slice(0,10),SU(p.sid)?.name,fmt(p.total),fmt(p.paid)])];case'Customer Balances':return[['Customer','Balance'],S.customers.map(c=>[c.name,fmt(cbal(c.id))])];case'Supplier Balances':return[['Supplier','Balance'],S.suppliers.map(c=>[c.name,fmt(subal(c.id))])];
-default:return[['Date','Customer','Amount','Method'],S.pays.filter(p=>inr(p.at)).map(p=>[p.at.slice(0,10),C(p.cid)?.name,fmt(p.amt),p.method])]}}
-pages.reports=()=>{const v=view.rep=Object.assign({t:'Daily Sales',from:'',to:'',q:''},view.rep||{}),[h,r]=rep(v);return`<h2>Reports</h2><div class=bar>${sel('afr',RT,v.t,"x=>sv(view.rep,'t',x)")}<input type=date value="${v.from}" onchange="sv(view.rep,'from',this.value)"><input type=date value="${v.to}" onchange="sv(view.rep,'to',this.value)"><input id=afrq placeholder="Filter products" value="${esc(v.q)}" oninput="sv(view.rep,'q',this.value)"><button class=btn onclick="window.print()">Print</button><button class=btn onclick="csv()">Export CSV</button></div><div class=card><h3>${v.t}</h3>${tbl(h,r.map(x=>x.map(esc)))}<small class=m>All figures are computed from saved records. Net profit is an estimate (gross profit minus recorded expenses; no tax applied).</small></div>`};
-function csv(){const[h,r]=rep(view.rep),t=[h,...r].map(x=>x.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=view.rep.t.replace(/ /g,'_')+'.csv';a.click()}
-pages.settings=()=>{const s=S.set;return`<h2>Settings</h2><div class="card f" style="display:grid;gap:8px;max-width:520px">${[['name','Shop name'],['addr','Address'],['phone','Phone'],['foot','Invoice footer'],['prefix','Invoice prefix'],['low','Default low-stock level'],['tax','Default tax rate % (not applied automatically)']].map(([k,l])=>`<label>${l}<input id=s_${k} value="${esc(s[k])}"></label>`).join('')}<label>Currency<input value="PKR (Rs.)" disabled></label><div class=row><button class="btn dan" onclick="cfm('Reset ALL data to the demo data?',()=>{localStorage.removeItem('sp1');seed();cart=[]})">Reset demo data</button><button class="btn pri" onclick="saveSet()">Save settings</button></div><small class=m>Local demo: data is stored in this browser only (localStorage), single user, no login.</small></div>`};
-function saveSet(){tx(()=>{['name','addr','phone','foot','prefix','low','tax'].forEach(k=>{const v=$('#s_'+k).value;S.set[k]=['low','tax'].includes(k)?+v||0:v})});toast('Settings saved');render()}
-try{S=JSON.parse(localStorage.getItem('sp1'))}catch(e){}if(!S)seed();render();
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Anam Majid — AI Developer | Creative Technologist | Web Developer</title>
+  <meta name="description" content="Portfolio of Anam Majid (Anam AI Studio / Anam Tech Studio): AI developer, web developer and creative technologist building intelligent digital experiences through AI, technology and creativity." />
+  <meta name="theme-color" content="#022C22" />
+  <meta name="author" content="Anam Majid" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Anam Majid — AI Developer | Creative Technologist | Web Developer" />
+  <meta property="og:description" content="Building Intelligent Digital Experiences Through AI, Technology & Creativity." />
+  <meta property="og:image" content="/images/anam-portrait.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preload" as="image" href="/videos/motherboard-poster.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Anam Majid",
+    "jobTitle": "AI Developer, Creative Technologist, Web Developer",
+    "image": "/images/anam-portrait.jpg",
+    "email": "mailto:anamaitech5@gmail.com",
+    "sameAs": [
+      "https://www.linkedin.com/in/anam-majid-9b41b4360",
+      "https://web.facebook.com/anamtechstudio",
+      "https://www.instagram.com/anamaistudio",
+      "https://www.tiktok.com/@anamaistudio"
+    ]
+  }
+  </script>
+  <noscript><style>#intro{display:none!important}.rv,[data-split]{opacity:1!important;visibility:visible!important;transform:none!important}</style></noscript>
+</head>
+<body class="is-intro" data-view="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ INTRO: 3D identity card ============ -->
+  <div id="intro" role="dialog" aria-modal="true" aria-label="Portfolio introduction">
+    <div class="intro-grid" aria-hidden="true"></div>
+    <canvas id="intro-canvas" aria-hidden="true"></canvas>
+    <button class="intro-skip" type="button">Skip intro <span aria-hidden="true">→</span></button>
+    <div class="intro-fallback" hidden>
+      <img src="/images/anam-portrait-sm.jpg" alt="Anam Majid" width="180" height="180" />
+    </div>
+    <div class="intro-copy">
+      <h2 class="intro-name" aria-label="Anam Majid">ANAM MAJID</h2>
+      <p class="intro-role">AI Developer <i>·</i> Creative Technologist <i>·</i> Web Developer</p>
+      <button class="btn btn-gold intro-cta" type="button">Explore my portfolio</button>
+    </div>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="Anam Majid — home"><span class="brand-mark">AM</span><span class="brand-name">Anam Majid</span></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HOME VIEW ============ -->
+    <div id="view-home">
+      <section id="home" class="hero" aria-label="Introduction">
+        <video class="bg-video" muted loop playsinline preload="auto" poster="/videos/motherboard-poster.jpg" data-src="/videos/motherboard.mp4" data-eager aria-hidden="true" tabindex="-1"></video>
+        <div class="hero-overlay"></div>
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="wrap hero-grid">
+          <div class="hero-text">
+            <p class="eyebrow hero-in">Anam AI Studio <i>·</i> Anam Tech Studio</p>
+            <h1 id="hero-title" data-split>Hello, I'm Anam Majid.</h1>
+            <p class="lead hero-in">Building Intelligent Digital Experiences Through AI, Technology &amp; Creativity.</p>
+            <p class="roles hero-in" aria-live="polite"><span class="roles-pre">I am</span> <span class="roles-win"><span id="role" class="role">AI Developer</span></span></p>
+            <div class="cta-row hero-in">
+              <a class="btn btn-gold" href="#projects">Explore My Projects</a>
+              <a class="btn btn-ghost" data-cv="view" href="#contact">View My CV</a>
+              <a class="btn btn-ghost" href="#contact">Contact Me</a>
+            </div>
+          </div>
+          <div class="portrait hero-in" aria-label="Portrait of Anam Majid">
+            <span class="orbit o1" aria-hidden="true"></span><span class="orbit o2" aria-hidden="true"></span>
+            <div class="portrait-img"><img src="/images/anam-portrait.jpg" alt="Anam Majid wearing a white hijab and black niqab, seated at a microphone" width="900" height="900" fetchpriority="high" /></div>
+            <span class="float-chip c1">AI Developer</span>
+            <span class="float-chip c2">Web Developer</span>
+            <span class="float-chip c3">Creative Technologist</span>
+          </div>
+        </div>
+        <a class="scroll-cue" href="#about" aria-label="Scroll to About"><span></span></a>
+      </section>
+
+      <section id="about" class="sec about" aria-labelledby="about-h">
+        <video class="bg-video dim" muted loop playsinline preload="none" poster="/videos/computer-hardware-poster.jpg" data-src="/videos/computer-hardware.mp4" aria-hidden="true" tabindex="-1"></video>
+        <div class="bg-overlay"></div>
+        <div class="wrap about-grid">
+          <div>
+            <p class="eyebrow rv">About me</p>
+            <h2 id="about-h" data-split>Where intelligence meets craft.</h2>
+            <div id="about-copy" class="about-copy"></div>
+            <ul class="stats" id="stats"></ul>
+          </div>
+          <aside class="glass areas rv" aria-labelledby="areas-h">
+            <h3 id="areas-h">Areas I work in</h3>
+            <ul class="chips" id="areas"></ul>
+          </aside>
+        </div>
+      </section>
+
+      <section id="skills" class="sec skills" aria-labelledby="skills-h">
+        <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>AI</span><span>WEB</span><span>CREATIVE</span><span>DATA</span><span>AUTOMATION</span><span>AI</span><span>WEB</span><span>CREATIVE</span><span>DATA</span><span>AUTOMATION</span></div></div>
+        <div class="wrap">
+          <p class="eyebrow rv">Skills</p>
+          <h2 id="skills-h" data-split>A toolkit built across disciplines.</h2>
+          <div class="skill-grid" id="skill-grid"></div>
+          <div class="devband rv">
+            <video class="bg-video" muted loop playsinline preload="none" poster="/videos/coding-software-poster.jpg" data-src="/videos/coding-software.mp4" aria-hidden="true" tabindex="-1"></video>
+            <div class="devband-overlay"></div>
+            <div class="devband-body">
+              <p class="eyebrow">Web &amp; Software Development</p>
+              <h3>From lines of code to a working product.</h3>
+              <p>I build websites and software with HTML, CSS and JavaScript, from community platforms and studio sites to full management systems such as SanitaryPro.</p>
+              <a class="btn btn-gold" href="#projects">See the projects</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="sec experience" aria-labelledby="exp-h">
+        <div class="wrap">
+          <p class="eyebrow rv">Experience &amp; Education</p>
+          <h2 id="exp-h" data-split>The path so far.</h2>
+          <div class="exp-grid" id="exp-grid"></div>
+        </div>
+      </section>
+
+      <section id="certifications" class="sec certs" aria-labelledby="cert-h">
+        <div class="wrap">
+          <p class="eyebrow rv">Certifications &amp; Achievements</p>
+          <h2 id="cert-h" data-split>Recognition along the way.</h2>
+          <div class="cert-grid" id="cert-grid"></div>
+        </div>
+      </section>
+
+      <section id="contact" class="sec contact" aria-labelledby="contact-h">
+        <div class="wrap">
+          <p class="eyebrow rv">Contact</p>
+          <h2 id="contact-h" class="contact-h" data-split>Let's Build Something Extraordinary.</h2>
+          <p class="lead rv">Have a project, an idea or a CV that needs to stand out? Reach out on any of these channels.</p>
+          <div class="contact-grid" id="contact-grid"></div>
+          <div class="rv contact-cv"><a class="btn btn-gold" data-cv="download" href="#contact">Download My CV</a></div>
+        </div>
+        <footer class="footer wrap">
+          <span>© <span id="year">2026</span> Anam Majid · Anam AI Studio / Anam Tech Studio</span>
+          <a href="#home">Back to top ↑</a>
+        </footer>
+      </section>
+    </div>
+
+    <!-- ============ PROJECTS VIEW (dedicated page) ============ -->
+    <div id="view-projects" hidden>
+      <section class="proj-hero" aria-labelledby="proj-h">
+        <video class="bg-video" muted loop playsinline preload="none" poster="/videos/coding-software-poster.jpg" data-src="/videos/coding-software.mp4" aria-hidden="true" tabindex="-1"></video>
+        <div class="proj-overlay"></div>
+        <div class="wrap proj-head">
+          <p class="eyebrow">Selected work</p>
+          <h1 id="proj-h">Projects</h1>
+          <p class="lead">Real websites and software I have designed and built, each shown on desktop and mobile. Drag, swipe or use the arrows to browse.</p>
+        </div>
+      </section>
+      <section class="proj-stage-wrap" aria-label="Project showcase">
+        <div class="slider-bar wrap">
+          <span class="slider-count" id="slider-count" aria-live="polite">01 / 04</span>
+          <div class="slider-btns">
+            <button class="arrow" id="prev" type="button" aria-label="Previous project">←</button>
+            <button class="arrow" id="next" type="button" aria-label="Next project">→</button>
+          </div>
+        </div>
+        <div class="track" id="track" tabindex="0" aria-label="Projects, scrollable list"></div>
+        <div class="dots wrap" id="dots" role="tablist" aria-label="Choose project"></div>
+        <div class="wrap proj-footnote"><a class="btn btn-ghost" href="#contact">Have a project in mind? Contact me</a></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="project-dialog" aria-labelledby="pd-title"></dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
