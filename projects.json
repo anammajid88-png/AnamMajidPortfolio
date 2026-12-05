@@ -1,0 +1,112 @@
+[
+  {
+    "title": "Anam AI Studio",
+    "slug": "anam-ai-studio",
+    "category": "Business Website · CV Studio",
+    "shortDescription": "My personal CV and resume studio website: five template designs, a browser-based CV builder and ordering via WhatsApp or email.",
+    "description": "The website of my CV and resume design studio. Visitors can browse five template designs, compare services and starting prices, build a CV in the browser with a live preview, export it to PDF, and place an order through WhatsApp or email.",
+    "features": [
+      "Five distinct CV template designs",
+      "Browser-based CV builder (name, title, email, location, summary, skills) with PDF export through the print dialog",
+      "Services and starting prices for basic resumes, professional CVs, ATS resumes, cover letters, LinkedIn rewrites and CV redesigns",
+      "Order form with six service choices, sent through WhatsApp or email",
+      "Client reviews section and direct contact via WhatsApp and email"
+    ],
+    "techStack": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Vercel"
+    ],
+    "liveUrl": "https://anam-ai-studio.vercel.app/",
+    "githubUrl": null,
+    "demoUrl": null,
+    "status": "Live",
+    "noLiveLabel": "",
+    "featured": true,
+    "order": 1
+  },
+  {
+    "title": "ResQAI Pakistan",
+    "slug": "resqai-pakistan",
+    "category": "AI Web App · Emergency Assistant",
+    "shortDescription": "A multilingual AI emergency and disaster assistant for Pakistan, built for the Alibaba Cloud AI Hackathon Pakistan 2026.",
+    "description": "ResQAI Pakistan, the Smart AI Emergency & Disaster Assistant, gives AI-generated safety guidance for floods, fire, earthquakes, storms, road accidents and medical emergencies, in English, Urdu and Hindi, alongside verified Pakistan emergency numbers. I built it solo for the Alibaba Cloud AI Hackathon Pakistan 2026, where it qualified for the National Final in Islamabad.",
+    "features": [
+      "AI-generated safety steps for floods, fire, earthquakes, storms, road accidents and medical emergencies",
+      "Guidance in English, Urdu and Hindi",
+      "Verified Pakistan emergency numbers, including Rescue 1122, Police 15 and Fire Brigade 16",
+      "Offline access and a mobile-friendly web app layout"
+    ],
+    "techStack": [
+      "Alibaba Cloud Qwen API",
+      "Qoder AI IDE",
+      "JavaScript web app",
+      "Vercel"
+    ],
+    "liveUrl": "https://ai-disaster-app-five.vercel.app/",
+    "githubUrl": "https://github.com/anammajid88-png/ai-disaster-app",
+    "demoUrl": null,
+    "status": "Live",
+    "noLiveLabel": "",
+    "featured": true,
+    "order": 2
+  },
+  {
+    "title": "MZG Connect",
+    "slug": "mzg-connect",
+    "category": "Community Platform",
+    "shortDescription": "The digital community platform of the Digital Muzaffargarh Initiative, connecting local businesses, institutions and young people.",
+    "description": "MZG Connect is the website of the Digital Muzaffargarh Initiative, which links local businesses, educational institutions and young people through technology. I am a member of the team and the developer of the website.",
+    "features": [
+      "Searchable local business directory by name, category or product",
+      "Business Connect programme: free social media promotion for eligible businesses, directory listing and digital presence guidance",
+      "Team, mission and projects sections",
+      "Contact form with an interest selector and a WhatsApp link",
+      "Urdu and English taglines"
+    ],
+    "techStack": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "GitHub",
+      "Vercel"
+    ],
+    "liveUrl": "https://mzg-connect-platform.vercel.app/",
+    "githubUrl": null,
+    "demoUrl": null,
+    "status": "Live",
+    "noLiveLabel": "",
+    "featured": true,
+    "order": 3
+  },
+  {
+    "title": "SanitaryPro",
+    "slug": "sanitarypro",
+    "category": "Business Software · Shop Management",
+    "shortDescription": "A single-file shop management system for a sanitary and hardware store: billing, inventory, ledgers, purchases, expenses and reports.",
+    "description": "SanitaryPro is a browser-based Smart Shop Management System built for a sanitary and hardware store. It covers a dashboard, product catalogue, point-of-sale billing with printable invoices, inventory with stock-movement history, customer and supplier ledgers, purchases, expenses and 14 report types. It runs entirely in the browser and stores data locally; the version shown here uses sample demo data.",
+    "features": [
+      "Dashboard with sales, gross profit, customer balances, low-stock alerts and a 7/14/30-day sales chart",
+      "Products with SKU, category, brand, size, units, cost and price; search, filters and archiving",
+      "Sales & Billing with cart, discounts, partial payment or credit, Cash / Bank Transfer / Easypaisa / JazzCash, and auto-numbered printable invoices",
+      "Inventory views and a stock-movement history; customer and supplier ledgers with payments",
+      "Purchases, expenses, and 14 reports with print and CSV export",
+      "Responsive layout with a slide-out menu on mobile and automatic dark theme"
+    ],
+    "techStack": [
+      "HTML5",
+      "CSS3",
+      "Vanilla JavaScript",
+      "localStorage",
+      "GitHub Pages"
+    ],
+    "liveUrl": "https://anammajid88-png.github.io/Sanitory-stock-Dashboard/",
+    "githubUrl": null,
+    "demoUrl": null,
+    "status": "Live Demo",
+    "noLiveLabel": "",
+    "featured": false,
+    "order": 4
+  }
+]
