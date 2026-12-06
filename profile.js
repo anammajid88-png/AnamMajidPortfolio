@@ -12,7 +12,7 @@ export const profile = {
 
   // CV: upload your PDF to the repo root (same place as index.html) and set the path below, e.g. '/Anam-Majid-CV.pdf'
   // While this is null the CV buttons show "CV coming soon" (no fake file is ever created).
-  cv: { file: null, downloadName: 'Anam-Majid-CV.pdf' },
+  cv: { file: '/Anam-Majid-CV.pdf', downloadName: 'Anam-Majid-CV.pdf' },
 
   about: [
     "I'm Anam Majid, a Data Science student at Virtual University of Pakistan and the founder of Anam AI Studio, also working as Anam Tech Studio. What began as helping classmates with their CVs grew into a studio serving students, job seekers and professionals across Pakistan.",
@@ -29,7 +29,7 @@ export const profile = {
   // Only numbers that can be verified from the projects themselves.
   stats: [
     { value: 4, label: 'Projects showcased' },
-    { value: 3, label: 'Languages in ResQAI Pakistan' },
+    { value: 6, label: 'Emergency types covered by ResQAI Pakistan' },
     { value: 5, label: 'CV template designs on my studio site' }
   ]
 };
@@ -57,6 +57,24 @@ export const skills = [
 // Each list is optional. Add { title, org, period, text } objects.
 export const experience = [
   {
+    title: 'Computer Operator / Office Assistant',
+    org: 'Leads School System, Muzaffargarh',
+    period: 'July 2025 – July 2026',
+    text: ''
+  },
+  {
+    title: 'Assistant Visiting Faculty / Computer Lab Assistant',
+    org: 'Vocational Training Institute (VTI), Muzaffargarh',
+    period: 'January 2025 – June 2025 (hourly basis)',
+    text: ''
+  },
+  {
+    title: 'Virtual Intern – Volunteer Management Department',
+    org: 'Alkhidmat Foundation Pakistan',
+    period: '2026',
+    text: ''
+  },
+  {
     title: 'Founder & Developer',
     org: 'Anam AI Studio',
     period: '',
@@ -77,13 +95,21 @@ export const experience = [
 ];
 
 export const education = [
-  { title: 'Data Science (student)', org: 'Virtual University of Pakistan', period: '', text: '' }
+  { title: 'BS in Data Science (in progress)', org: 'Virtual University of Pakistan', period: '', text: '' },
+  { title: 'Intermediate (Pre-Medical)', org: 'Government Women College', period: '2021–2023', text: '' },
+  { title: 'Matric (Science)', org: 'Government Girls High School', period: '2019–2021', text: '' }
 ];
 
 export const training = [];       // e.g. { title, org, period, text }
 export const volunteering = [];   // e.g. { title, org, period, text }
 
 export const certifications = [
+  { title: 'Information Technology (Computer Operator – Level 2)', org: 'PVTC / NAVTTC (VTI), Muzaffargarh', period: '' },
+  { title: 'Data Analytics Specialist – Certiport (Pearson VUE)', org: 'GCT Muzaffargarh', period: '' },
+  { title: 'Digital Literacy Program (DLP)', org: 'Circle Women Association Muzaffargarh', period: '' },
+  { title: 'YouTube Automation Course', org: 'Alkhidmat Foundation Muzaffargarh', period: '' },
+  { title: 'Digital Marketing', org: 'Banoqabil Alkhidmat Foundation Muzaffargarh', period: '' },
+  { title: 'Certificate of Appreciation (100% Attendance)', org: 'Vocational Training Institute (VTI), Muzaffargarh', period: '' },
   {
     title: 'Participation Certificate',
     org: 'Alibaba Cloud AI Hackathon Pakistan 2026 · Lahore Regional Technical Evaluation',

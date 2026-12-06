@@ -37,6 +37,7 @@
 
   <!-- ============ INTRO: 3D identity card ============ -->
   <div id="intro" role="dialog" aria-modal="true" aria-label="Portfolio introduction">
+    <video class="intro-video" muted loop playsinline preload="auto" poster="/motherboard-poster.jpg" data-src="/motherboard.mp4" aria-hidden="true" tabindex="-1"></video>
     <div class="intro-grid" aria-hidden="true"></div>
     <canvas id="intro-canvas" aria-hidden="true"></canvas>
     <button class="intro-skip" type="button">Skip intro <span aria-hidden="true">→</span></button>
@@ -107,10 +108,17 @@
             <div id="about-copy" class="about-copy"></div>
             <ul class="stats" id="stats"></ul>
           </div>
-          <aside class="glass areas rv" aria-labelledby="areas-h">
-            <h3 id="areas-h">Areas I work in</h3>
-            <ul class="chips" id="areas"></ul>
-          </aside>
+          <div class="about-side">
+            <button class="intro-card rv" id="intro-video-btn" type="button" aria-label="Watch my introduction video">
+              <img src="/anam-portrait-sm.jpg" alt="" loading="lazy" width="400" height="400" />
+              <span class="ic-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+              <span class="ic-txt"><b>Watch my introduction</b><small>About 1 minute · plays with sound</small></span>
+            </button>
+            <aside class="glass areas rv" aria-labelledby="areas-h">
+              <h3 id="areas-h">Areas I work in</h3>
+              <ul class="chips" id="areas"></ul>
+            </aside>
+          </div>
         </div>
       </section>
 
@@ -193,5 +201,9 @@
   <dialog id="project-dialog" aria-labelledby="pd-title"></dialog>
 
   <script type="module" src="/main.js"></script>
+  <dialog id="vid-dialog" class="vid-dialog" aria-label="Introduction video">
+    <button class="vid-close" type="button" aria-label="Close video">&times;</button>
+    <div class="vid-frame" id="vid-frame"></div>
+  </dialog>
 </body>
 </html>

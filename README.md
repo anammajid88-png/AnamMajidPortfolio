@@ -14,7 +14,8 @@ npm install && npm run dev
 - projects.json all projects (add a new object to add a project)
 
 ## Project screenshots
-Put images next to index.html, named `<slug>-desktop.webp`, `<slug>-mobile.webp`, `<slug>-thumbnail.webp`,
+Preferred: ONE image per project showing laptop + phone, named `<slug>-showcase.webp` (this is what the cards use now).
+Optional: `<slug>-desktop.webp`, `<slug>-mobile.webp`, `<slug>-gallery-1.webp`, ... (used when there is no showcase image).
 `<slug>-gallery-1.webp`, ...  Slugs: anam-ai-studio, resqai-pakistan, mzg-connect, sanitarypro.
 Example: resqai-pakistan-desktop.webp  and  resqai-pakistan-mobile.webp   (png/jpg also work)
 STILL NEEDED: desktop + mobile screenshots for anam-ai-studio, resqai-pakistan, mzg-connect.

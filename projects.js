@@ -8,6 +8,7 @@ const host = (u) => { try { return new URL(u, location.href).host; } catch { ret
 
 /** Desktop browser + phone composition, built from the project's real screenshots. */
 export function mockup(p, a) {
+  if (a.showcase) return `<div class="scene sc"><div class="sc-par"><img src="${a.showcase}" alt="${esc(p.title)} shown on a laptop and a phone" loading="lazy" decoding="async" draggable="false"></div></div>`;
   const domain = p.liveUrl ? host(p.liveUrl) : 'local software project';
   const desk = a.desktop
     ? `<img src="${a.desktop}" alt="${esc(p.title)} on desktop" loading="lazy" decoding="async" draggable="false">`
@@ -36,7 +37,7 @@ const statusClass = (s) => (/live/i.test(s) ? 'live' : /soon/i.test(s) ? 'soon' 
 function card(p, i) {
   const a = projectAssets(p.slug);
   return `<article class="p-card" data-slug="${p.slug}" aria-label="${esc(p.title)}">
-    <div class="p-stage">${mockup(p, a)}</div>
+    <div class="p-stage${a.showcase ? ' has-sc' : ''}">${mockup(p, a)}</div>
     <div class="p-body">
       <div class="p-meta"><span class="p-cat">${esc(p.category)}</span><span class="p-badge ${statusClass(p.status)}">${esc(p.status)}</span></div>
       <h3><span class="p-num">${String(i + 1).padStart(2, '0')}</span> ${esc(p.title)}</h3>
@@ -94,9 +95,9 @@ export function mountProjects() {
       const stage = c.querySelector('.p-stage'), scene = c.querySelector('.scene');
       stage.addEventListener('pointermove', (e) => {
         const r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        scene.style.setProperty('--ry', `${-8 + x * 16}deg`); scene.style.setProperty('--rx', `${4 - y * 12}deg`);
+        scene.style.setProperty('--px', (x * 2).toFixed(2)); scene.style.setProperty('--py', (y * 2).toFixed(2)); scene.style.setProperty('--ry', `${-8 + x * 16}deg`); scene.style.setProperty('--rx', `${4 - y * 12}deg`);
       });
-      stage.addEventListener('pointerleave', () => { scene.style.removeProperty('--ry'); scene.style.removeProperty('--rx'); });
+      stage.addEventListener('pointerleave', () => { scene.style.removeProperty('--px'); scene.style.removeProperty('--py'); scene.style.removeProperty('--ry'); scene.style.removeProperty('--rx'); });
     });
   }
 
@@ -127,7 +128,7 @@ export function openProject(slug) {
     : '';
   d.innerHTML = `<div class="pd">
     <button class="pd-close" type="button" aria-label="Close project details">✕</button>
-    <div class="pd-left"><div class="pd-viewer p-stage">${mockup(p, a)}</div>${thumbs}</div>
+    <div class="pd-left"><div class="pd-viewer p-stage${a.showcase ? ' has-sc' : ''}">${mockup(p, a)}</div>${thumbs}</div>
     <div class="pd-right">
       <div class="p-meta"><span class="p-cat">${esc(p.category)}</span><span class="p-badge ${statusClass(p.status)}">${esc(p.status)}</span></div>
       <h2 id="pd-title">${esc(p.title)}</h2>

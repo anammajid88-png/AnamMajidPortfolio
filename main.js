@@ -45,6 +45,15 @@ function renderContent() {
       <span class="social-ico">${icons[s.key]}</span><span class="social-txt"><b>${esc(s.label)}</b><small>${esc(s.handle)}</small></span><span class="social-go" aria-hidden="true">↗</span></a>`;
   }).join('');
 
+  // Floating WhatsApp button (side of every page)
+  const wa = socials.find((s) => s.key === 'whatsapp');
+  const waBtn = document.createElement('a');
+  waBtn.className = 'wa-float'; waBtn.target = '_blank'; waBtn.rel = 'noopener noreferrer';
+  waBtn.href = `${wa.url}?text=${encodeURIComponent('Hello Anam, I saw your portfolio and would like to talk.')}`;
+  waBtn.setAttribute('aria-label', 'Chat with Anam on WhatsApp');
+  waBtn.innerHTML = `${icons.whatsapp}<span>WhatsApp me</span>`;
+  document.body.append(waBtn);
+
   // CV buttons — only a real, supplied PDF is ever linked
   $$('[data-cv]').forEach((a) => {
     if (profile.cv.file) {
@@ -190,3 +199,18 @@ initVideos();
 roleRotator();
 setActive('home');
 runIntro().then(() => { if (location.hash && location.hash !== '#home') route(); });
+
+/* ---------------------------------------------------------------- introduction video */
+(() => {
+  const ID = 'TF82oeqlQmI', dlg = $('#vid-dialog'), frame = $('#vid-frame'), btn = $('#intro-video-btn');
+  if (!dlg || !btn) return;
+  const close = () => { frame.innerHTML = ''; if (dlg.open) dlg.close(); };
+  btn.addEventListener('click', () => {
+    frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${ID}?autoplay=1&rel=0&playsinline=1" title="Anam Majid — introduction" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <a class="vid-yt" href="https://youtu.be/${ID}" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>`;
+    dlg.showModal();
+  });
+  dlg.querySelector('.vid-close').addEventListener('click', close);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+  dlg.addEventListener('close', () => { frame.innerHTML = ''; });
+})();
